@@ -1,0 +1,3 @@
+# Только для CI/локальных тестов — в прод-образ (Dockerfile) не ставится.
+-r requirements.txt
+pytest>=8.0

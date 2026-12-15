@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091111"/>
+      <stop offset="100%" stop-color="#0f1b1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="420" rx="16" fill="url(#abg)" stroke="#233836"/>
+
+  <!-- Верхняя навигация (Top Horizontal Pill Header) -->
+  <rect x="1" y="1" width="918" height="54" rx="15" fill="#0f1b1b"/>
+  <line x1="0" y1="55" x2="920" y2="55" stroke="#162625"/>
+  <rect x="20" y="14" width="28" height="28" rx="7" fill="#059669"/>
+  <text x="34" y="33" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">AL</text>
+  <text x="58" y="29" fill="#f2f7f6" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">AgencyLedger</text>
+  <text x="58" y="43" fill="#70968f" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">Payroll &amp; P&amp;L</text>
+
+  <text x="195" y="32" text-anchor="middle" fill="#9cbab4" font-family="Segoe UI, Arial, sans-serif" font-size="12">Сотрудники</text>
+  <text x="285" y="32" text-anchor="middle" fill="#9cbab4" font-family="Segoe UI, Arial, sans-serif" font-size="12">Начисления</text>
+  <rect x="335" y="15" width="92" height="26" rx="13" fill="#059669"/>
+  <text x="381" y="32" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Ведомости</text>
+  <text x="472" y="32" text-anchor="middle" fill="#9cbab4" font-family="Segoe UI, Arial, sans-serif" font-size="12">Часы Jira</text>
+  <text x="572" y="32" text-anchor="middle" fill="#9cbab4" font-family="Segoe UI, Arial, sans-serif" font-size="12">Выручка &amp; P&amp;L</text>
+
+  <rect x="756" y="15" width="144" height="26" rx="13" fill="#162625" stroke="#233836"/>
+  <text x="828" y="32" text-anchor="middle" fill="#c5d8d4" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500">Admin · Администратор ▾</text>
+
+  <!-- KPI карточки -->
+  <rect x="24" y="74" width="278" height="84" rx="12" fill="#0f1b1b" stroke="#162625"/>
+  <text x="42" y="98" fill="#70968f" font-family="Segoe UI, Arial, sans-serif" font-size="12">ФОТ к выплате · Ноябрь</text>
+  <text x="42" y="128" fill="#f2f7f6" font-family="Consolas, monospace" font-size="22" font-weight="700">2 267 500 ₽</text>
+  <text x="42" y="146" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="11">ИП · СЗ · ТК · ГПХ (расчёт налогов SCD-2)</text>
+
+  <rect x="321" y="74" width="278" height="84" rx="12" fill="#0f1b1b" stroke="#162625"/>
+  <text x="339" y="98" fill="#70968f" font-family="Segoe UI, Arial, sans-serif" font-size="12">Синхронизация Jira Worklog</text>
+  <text x="339" y="128" fill="#f2f7f6" font-family="Consolas, monospace" font-size="22" font-weight="700">2 840:30 ч</text>
+  <text x="339" y="146" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Сверка удалённых задач + сетка по дням</text>
+
+  <rect x="618" y="74" width="278" height="84" rx="12" fill="#0f1b1b" stroke="#162625"/>
+  <text x="636" y="98" fill="#70968f" font-family="Segoe UI, Arial, sans-serif" font-size="12">Маржинальность проектов (P&amp;L)</text>
+  <text x="636" y="128" fill="#f2f7f6" font-family="Consolas, monospace" font-size="22" font-weight="700">34,8 %</text>
+  <text x="636" y="146" fill="#9cbab4" font-family="Segoe UI, Arial, sans-serif" font-size="11">Аутстафф · Аутсорс · Сверка с Google Sheets</text>
+
+  <!-- Таблица ведомостей -->
+  <rect x="24" y="176" width="872" height="222" rx="12" fill="#0f1b1b" stroke="#162625"/>
+  <text x="44" y="204" fill="#f2f7f6" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Платёжные ведомости и выгрузка реестров (XLSX / PDF / CSV)</text>
+  <rect x="726" y="186" width="152" height="28" rx="8" fill="#059669"/>
+  <text x="802" y="204" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">Сформировать все виды</text>
+
+  <line x1="24" y1="222" x2="896" y2="222" stroke="#162625"/>
+  <text x="44" y="242" fill="#70968f" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">ПЕРИОД И ВИД ВЫПЛАТЫ</text>
+  <text x="350" y="242" fill="#70968f" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">ФОРМА ЗАНЯТОСТИ</text>
+  <text x="545" y="242" fill="#70968f" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">ПОЛУЧАТЕЛЕЙ</text>
+  <text x="665" y="242" fill="#70968f" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">К ВЫПЛАТЕ</text>
+  <text x="790" y="242" fill="#70968f" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600">СТАТУС</text>
+  <line x1="24" y1="252" x2="896" y2="252" stroke="#162625"/>
+
+  <text x="44" y="278" fill="#f2f7f6" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Октябрь 2026 · Весь месяц</text>
+  <text x="350" y="278" fill="#9cbab4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">ИП</text>
+  <text x="580" y="278" fill="#9cbab4" font-family="Consolas, monospace" font-size="12.5">12</text>
+  <text x="665" y="278" fill="#f2f7f6" font-family="Consolas, monospace" font-size="13" font-weight="700">1 840 000 ₽</text>
+  <rect x="786" y="263" width="92" height="22" rx="11" fill="#064e3b" stroke="#059669"/>
+  <text x="832" y="278" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Оплачена</text>
+
+  <line x1="24" y1="296" x2="896" y2="296" stroke="#162625"/>
+  <text x="44" y="322" fill="#f2f7f6" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Ноябрь 2026 · Аванс</text>
+  <text x="350" y="322" fill="#9cbab4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Все формы</text>
+  <text x="580" y="322" fill="#9cbab4" font-family="Consolas, monospace" font-size="12.5">19</text>
+  <text x="665" y="322" fill="#f2f7f6" font-family="Consolas, monospace" font-size="13" font-weight="700">1 125 000 ₽</text>
+  <rect x="786" y="307" width="92" height="22" rx="11" fill="#0c4a6e" stroke="#0284c7"/>
+  <text x="832" y="322" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Утверждена</text>
+
+  <line x1="24" y1="340" x2="896" y2="340" stroke="#162625"/>
+  <text x="44" y="366" fill="#f2f7f6" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Ноябрь 2026 · Остаток ЗП</text>
+  <text x="350" y="366" fill="#9cbab4" font-family="Segoe UI, Arial, sans-serif" font-size="12.5">Самозанятые</text>
+  <text x="580" y="366" fill="#9cbab4" font-family="Consolas, monospace" font-size="12.5">5</text>
+  <text x="665" y="366" fill="#f2f7f6" font-family="Consolas, monospace" font-size="13" font-weight="700">462 500 ₽</text>
+  <rect x="786" y="351" width="92" height="22" rx="11" fill="#451a03" stroke="#d97706"/>
+  <text x="832" y="366" text-anchor="middle" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Черновик</text>
+</svg>

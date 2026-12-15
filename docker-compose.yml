@@ -1,0 +1,91 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ledger
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledger -d ledger"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  migrations:
+    image: python:3.12-slim
+    working_dir: /migrations
+    volumes:
+      - .:/migrations
+    environment:
+      DATABASE_URL: postgresql+psycopg2://ledger:${DB_PASSWORD}@postgres:5432/ledger
+    command: >
+      bash -c "pip install alembic sqlalchemy psycopg2-binary -q &&
+               alembic upgrade head"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ledger:${DB_PASSWORD}@postgres:5432/ledger
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      COMPANY_NAME: ${COMPANY_NAME:-AgencyLedger}
+      JIRA_BASE_URL: ${JIRA_BASE_URL:-}
+      JIRA_EMAIL: ${JIRA_EMAIL:-}
+      JIRA_API_TOKEN: ${JIRA_API_TOKEN:-}
+      GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON_B64: ${GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON_B64:-}
+      GOOGLE_OUTSTAFF_SPREADSHEET_ID: ${GOOGLE_OUTSTAFF_SPREADSHEET_ID:-}
+      GOOGLE_OUTSTAFF_PNL_TAB: ${GOOGLE_OUTSTAFF_PNL_TAB:-PnL_2026}
+      GOOGLE_OUTSOURCE_BUDGET_SPREADSHEET_ID: ${GOOGLE_OUTSOURCE_BUDGET_SPREADSHEET_ID:-}
+      GOOGLE_OUTSOURCE_BUDGET_TAB: ${GOOGLE_OUTSOURCE_BUDGET_TAB:-PnL}
+      GOOGLE_SERVICES_BUDGET_SPREADSHEET_ID: ${GOOGLE_SERVICES_BUDGET_SPREADSHEET_ID:-}
+      GOOGLE_COMPANY_PNL_SPREADSHEET_ID: ${GOOGLE_COMPANY_PNL_SPREADSHEET_ID:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_NAME: ${ADMIN_NAME:-Admin}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/live')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "18081:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

@@ -1,0 +1,36 @@
+# env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# runtime
+logs/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.sqlite
+*.db
+
+# frontend
+node_modules/
+dist/
+build/
+.cache/
+
+# python
+.venv/
+venv/
+vendor/
+
+# system
+.DS_Store
+Thumbs.db
+
+# local editor/tooling config
+.claude/
+.vscode/
+.idea/
